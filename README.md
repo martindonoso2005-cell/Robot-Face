@@ -20,6 +20,8 @@ Proyecto de **Diseño de Interfaces**, Universidad Adolfo Ibáñez, 2026.
 
 **Página del proyecto:** https://martindonoso2005-cell.github.io/Portafolio/robotface/
 
+## Descripción
+
 Unos ojos animatrónicos sobre la pantalla de un MacBook que miran a quien habla, conversan por voz con Claude y muestran emociones con los párpados y con una boca animada en la pantalla. La interfaz no es una pantalla con botones: es una mirada, un gesto y una voz.
 
 La página de la entrega se abre con `pagina.command`, en http://localhost:8730. Desde su **panel en vivo** se enciende y apaga el robot, y se ven la boca, la cámara con las caras, los subtítulos y la conversación. También tiene botones de expresiones y para escanear caras. Solo funciona en el Chrome de este Mac.
@@ -42,7 +44,10 @@ La página de la entrega se abre con `pagina.command`, en http://localhost:8730.
   - Botón **Escanear cara**: guía a la persona por voz en 6 ángulos.
   - Todo queda guardado solo en este computador y se puede olvidar cuando la persona lo pida.
 
-## Hardware
+## Hardware y tecnologías
+
+**Software:** Python 3.12, OpenCV (YuNet, SFace), MediaPipe, Whisper, API de Claude, Piper TTS, pygame y CadQuery; Arduino (C++) con la librería de la PCA9685.
+
 
 | Parte | Detalle |
 |---|---|
