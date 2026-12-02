@@ -1,4 +1,18 @@
-# RobotFace: Claude físico y expresivo
+# Ro
+## Objetivos
+- Darle a una IA conversacional una **presencia física**: una mirada, gestos y voz en vez de una ventana de chat.
+- Integrar hardware (servos, Arduino y PCA9685), visión por computador y voz en un solo sistema que reaccione en tiempo real.
+- Diseñar y fabricar una montura paramétrica que se sujete a la pantalla de un notebook.
+- Tratar los datos biométricos con **consentimiento** y guardarlos solo en el computador.
+
+## Público y contexto de uso
+Personas que trabajan frente al computador y quieren conversar con un asistente de forma más natural, y visitantes de una exposición o feria donde varias personas se acercan al robot. Se usa sobre la pantalla de un MacBook (o un PC con Windows), en una sala con luz suficiente para la cámara.
+
+## Video de demostración
+[Ver en YouTube](https://www.youtube.com/watch?v=ofJxqUiQPsg) (también integrado en la [página del proyecto](https://martindonoso2005-cell.github.io/Portafolio/robotface/)).
+
+---
+botFace: Claude físico y expresivo
 
 Proyecto de **Diseño de Interfaces**, Universidad Adolfo Ibáñez, 2026.
 
@@ -38,6 +52,26 @@ La página de la entrega se abre con `pagina.command`, en http://localhost:8730.
 | Energía de los servos | 5 V por un módulo USB-C, en una cápsula impresa |
 | Montura | Base de acrílico de 5 mm, ganchos fijos a 15° sobre la pantalla y pata con varilla M8 hasta la mesa |
 | Electrónica | Caja de MDF de 3 mm con grabado de cerebro |
+
+## Proceso de diseño
+El proceso completo está en [PROCESO_ENTREGA.md](PROCESO_ENTREGA.md). En resumen:
+
+1. **Hacer que el hardware responda:** calibración servo por servo, y solución de problemas reales (cable USB solo de carga, I2C de la PCA9685, alimentación de los servos).
+2. **Ojos vivos:** mirada, parpadeo sincronizado y 16 expresiones. Regla de diseño: los dos ojos parpadean juntos, porque la asimetría se veía como una falla.
+3. **Mirar a las personas:** detección de caras con YuNet y de quién habla con MediaPipe. Primero miraba muy arriba; se corrigió apuntando a los ojos de la persona.
+4. **Conversar:** Whisper, Claude y voz de Piper, con interrupciones y muletillas solo cuando le hacen una pregunta.
+5. **Montura, cuatro iteraciones:** cabeza completa (descartada), pinza tipo cámara web (no aguantaba el peso), frente de MDF (chocaba con los párpados) y **decisión final**: mecanismo a la vista sobre base de acrílico, ganchos a 15° y pata hasta la mesa.
+
+| | | |
+|---|---|---|
+| ![Boceto](web/img/boceto.jpg) | ![Prueba de MDF](web/img/prueba_mdf.jpg) | ![Frente de MDF descartado](web/img/estudio_frente_mdf.jpg) |
+| Boceto | Prueba de ajuste en MDF | Frente de MDF (descartado) |
+| ![Electrónica](web/img/proceso_electronica.jpg) | ![Soportes](web/img/proceso_soportes.jpg) | ![Prueba en el notebook](web/img/proceso_prueba_notebook.jpg) |
+| Electrónica | Soportes impresos | Prueba sobre el notebook |
+
+**Diagrama de conexiones:** Arduino UNO → PCA9685 por I2C (SDA→A4, SCL→A5, dirección 0x40); los 6 servos SG90 van a los canales de la PCA9685, y su alimentación de 5 V entra por el módulo USB-C. El detalle de canales y calibración está en [calibracion.md](calibracion.md).
+
+---
 
 ## Programas
 
